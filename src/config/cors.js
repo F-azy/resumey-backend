@@ -10,6 +10,7 @@ const matchers = env.clientUrls.map(
 export const isAllowedOrigin = (origin) => matchers.some((re) => re.test(origin));
 
 export const corsOptions = {
+  exposedHeaders: ['X-Resume-Pages', 'X-Resume-Fit'],
   origin(origin, callback) {
     // No Origin header means a non-browser client (curl, health checks): allow
     if (!origin || isAllowedOrigin(origin)) return callback(null, true);

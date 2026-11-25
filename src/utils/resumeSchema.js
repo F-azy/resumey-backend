@@ -15,6 +15,7 @@ export const RESUME_SHAPE = `{
   "certifications": [{"title":"","period":"","description":""}],
   "leadership": [{"title":"","period":"","description":""}],
   "achievements": [{"title":"","period":"","description":""}],
+  "customSections": [{"title":"","entries":[{"title":"","period":"","description":""}]}],
   "additional": {"languages":"","hobbies":""}
 }`;
 
@@ -44,6 +45,8 @@ export function normalizeResume(raw) {
     certifications: arr(r.certifications).map(entry),
     leadership: arr(r.leadership).map(entry),
     achievements: arr(r.achievements).map(entry),
+    customSections: arr(r.customSections).map((c) => ({ title: str(o(c).title), entries: arr(o(c).entries).map(entry) })),
     additional: { languages: joined(a.languages), hobbies: joined(a.hobbies) },
+    pages: r.pages === 2 ? 2 : 1, // 1 by default; 2 lets the resume run to a second page
   };
 }

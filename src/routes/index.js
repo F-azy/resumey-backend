@@ -3,6 +3,7 @@ import authRoutes from './auth.routes.js';
 import resumeRoutes from './resume.routes.js';
 import templateRoutes from './template.routes.js';
 import uploadRoutes from './upload.routes.js';
+import billingRoutes from './billing.routes.js';
 
 const router = Router();
 
@@ -11,5 +12,6 @@ router.use('/auth', authRoutes);
 router.use('/resume', resumeRoutes);
 router.use('/templates', templateRoutes);
 router.use('/upload', uploadRoutes);
+router.use('/billing', billingRoutes);
 
 export default router;

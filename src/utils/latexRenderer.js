@@ -1,7 +1,15 @@
 import { normalizeConfig, titleOf } from './templateConfig.js';
 
-const PREAMBLE = String.raw`\documentclass[a4paper,11pt]{article}
-\usepackage[margin=0.5in]{geometry}
+// Level 0 is the normal layout. Higher levels tighten type and margins to help a resume fit its page limit.
+const LEVELS = [
+  { size: '11pt', margin: '0.5in', stretch: '0.96' },
+  { size: '10pt', margin: '0.45in', stretch: '0.94' },
+  { size: '10pt', margin: '0.4in', stretch: '0.9' },
+];
+export const MAX_FIT_LEVEL = LEVELS.length - 1;
+
+const preamble = (lv) => String.raw`\documentclass[a4paper,${lv.size}]{article}
+\usepackage[margin=${lv.margin}]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
@@ -9,13 +17,26 @@ const PREAMBLE = String.raw`\documentclass[a4paper,11pt]{article}
 \usepackage{graphicx}
 
 \renewcommand{\familydefault}{\sfdefault}
-\setstretch{0.96}
+\setstretch{${lv.stretch}}
 \pagestyle{empty}
 
 \titleformat{\section}{\bfseries\uppercase}{}{0em}{}[\titlerule]
 \titlespacing{\section}{0pt}{6pt}{4pt}
 
 \setlist[itemize]{noitemsep, topsep=3pt, left=1.2em}
+`;
+
+// Drawn above the page content on every page, so it cannot be edited out of the unpaid PDF
+const WATERMARK = String.raw`\usepackage{eso-pic}
+\usepackage{tikz}
+\AddToShipoutPictureFG*{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \foreach \y in {-12,-8,...,12} {%
+      \node[rotate=32, text=black, text opacity=0.14, font=\fontsize{30}{32}\selectfont\bfseries]
+        at ([yshift=\y cm]current page.center) {PREVIEW - RESUMEY - PREVIEW};
+    }
+  \end{tikzpicture}%
+}
 `;
 
 const SPECIAL = {
@@ -92,7 +113,7 @@ function header(p, photo) {
 `;
 }
 
-export function renderResume(d, templateConfig, { photo = false } = {}) {
+export function renderResume(d, templateConfig, { photo = false, watermark = false, level = 0 } = {}) {
   const config = normalizeConfig(templateConfig);
 
   const titled = (list) =>
@@ -151,11 +172,28 @@ export function renderResume(d, templateConfig, { photo = false } = {}) {
     },
   };
 
+  // The user's own sections sit just before "Additional Information" (or at the end if the template has none)
+  const order = config.sections.flatMap((k) => (k === 'additional' ? ['custom', 'additional'] : [k]));
+  if (!order.includes('custom')) order.push('custom');
+
+  const customSections = () =>
+    (d.customSections || [])
+      .map((c) => {
+        const body = blocks(
+          c.entries
+            .filter((e) => e.title || e.description)
+            .map((e) => (e.title ? lines2(lineRow(`\\textbf{${esc(e.title)}}`, esc(e.period)), esc(e.description)) : `\\noindent ${esc(e.description)}`))
+        );
+        return c.title && body ? section(esc(c.title), body) : ''; // empty placeholders are not printed
+      })
+      .join('');
+
   return [
-    PREAMBLE,
+    preamble(LEVELS[Math.min(level, MAX_FIT_LEVEL)]),
+    watermark ? WATERMARK : '',
     '\\begin{document}',
     header(d.personal, photo),
-    ...config.sections.map((key) => section(esc(titleOf(config, key)), renderers[key]())),
+    ...order.map((key) => (key === 'custom' ? customSections() : section(esc(titleOf(config, key)), renderers[key]()))),
     '\\end{document}',
     '',
   ].join('\n');

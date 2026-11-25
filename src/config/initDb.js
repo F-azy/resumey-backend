@@ -1,6 +1,7 @@
 import { pool } from './db.js';
 import * as User from '../models/user.model.js';
 import * as Template from '../models/template.model.js';
+import * as Purchase from '../models/purchase.model.js';
 import * as Resume from '../models/resume.model.js';
 import { templateSeeds } from './templateSeeds.js';
 
@@ -11,6 +12,7 @@ export async function initDb() {
   await Template.createTable();
   await Template.adoptLegacy();
   for (const seed of templateSeeds) await Template.upsertSeed(seed);
+  await Purchase.createTable();
   await Resume.createTable();
   console.log('Database ready');
 }

@@ -13,11 +13,17 @@ export const createTable = () =>
       latex             TEXT,
       data              JSONB,
       profile_image_url TEXT,
+      unlocked_at       TIMESTAMPTZ,
+      ai_edits_used     INTEGER NOT NULL DEFAULT 0,
+      purchase_id       INTEGER REFERENCES purchases(id) ON DELETE SET NULL,
       created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE resumes ADD COLUMN IF NOT EXISTS data JSONB;
     ALTER TABLE resumes ADD COLUMN IF NOT EXISTS profile_image_url TEXT;
+    ALTER TABLE resumes ADD COLUMN IF NOT EXISTS unlocked_at TIMESTAMPTZ;
+    ALTER TABLE resumes ADD COLUMN IF NOT EXISTS ai_edits_used INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE resumes ADD COLUMN IF NOT EXISTS purchase_id INTEGER REFERENCES purchases(id) ON DELETE SET NULL;
     ALTER TABLE resumes ALTER COLUMN details DROP NOT NULL;
     ALTER TABLE resumes ALTER COLUMN latex DROP NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_resumes_user ON resumes(user_id);
@@ -34,7 +40,7 @@ export const create = async ({ userId, templateId, title, data, jobDescription }
 
 export const findAllByUser = async (userId) => {
   const { rows } = await query(
-    `SELECT id, title, template_id, profile_image_url, created_at, updated_at
+    `SELECT id, title, template_id, profile_image_url, unlocked_at, created_at, updated_at
      FROM resumes WHERE user_id = $1 ORDER BY updated_at DESC`,
     [userId]
   );
@@ -67,4 +73,17 @@ export const update = async ({ id, userId, title, data }) => {
 export const remove = async (id, userId) => {
   const { rowCount } = await query('DELETE FROM resumes WHERE id = $1 AND user_id = $2', [id, userId]);
   return rowCount > 0;
+};
+
+export const countLocked = async (userId) => {
+  const { rows } = await query('SELECT COUNT(*)::int AS n FROM resumes WHERE user_id = $1 AND unlocked_at IS NULL', [userId]);
+  return rows[0].n;
+};
+
+export const addAiEdit = async (id, userId) => {
+  const { rows } = await query(
+    'UPDATE resumes SET ai_edits_used = ai_edits_used + 1 WHERE id = $1 AND user_id = $2 RETURNING ai_edits_used',
+    [id, userId]
+  );
+  return rows[0]?.ai_edits_used;
 };
