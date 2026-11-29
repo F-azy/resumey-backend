@@ -15,6 +15,7 @@ const preamble = (lv) => String.raw`\documentclass[a4paper,${lv.size}]{article}
 \usepackage[hidelinks]{hyperref}
 \usepackage{setspace}
 \usepackage{graphicx}
+\usepackage{needspace}
 
 \renewcommand{\familydefault}{\sfdefault}
 \setstretch{${lv.stretch}}
@@ -26,10 +27,10 @@ const preamble = (lv) => String.raw`\documentclass[a4paper,${lv.size}]{article}
 \setlist[itemize]{noitemsep, topsep=3pt, left=1.2em}
 `;
 
-// Drawn above the page content on every page, so it cannot be edited out of the unpaid PDF
+// Drawn above the content on every page (the unstarred command), so it cannot be edited out of the unpaid PDF
 const WATERMARK = String.raw`\usepackage{eso-pic}
 \usepackage{tikz}
-\AddToShipoutPictureFG*{%
+\AddToShipoutPictureFG{%
   \begin{tikzpicture}[remember picture, overlay]
     \foreach \y in {-12,-8,...,12} {%
       \node[rotate=32, text=black, text opacity=0.14, font=\fontsize{30}{32}\selectfont\bfseries]
@@ -71,8 +72,9 @@ const SEP = ' \\;$|$\\; ';
 const bullets = (items) =>
   items.length ? `\\begin{itemize}\n${items.map((b) => `    \\item ${esc(b)}`).join('\n')}\n\\end{itemize}\n` : '';
 
-const section = (title, body) => (body ? `\n\\section*{${title}}\n${body}\n` : '');
-const blocks = (list) => list.join('\n\\vspace{3pt}\n\n');
+// Needspace keeps a heading together with its first lines when a resume runs onto a second page
+const section = (title, body) => (body ? `\n\\Needspace{5\\baselineskip}\n\\section*{${title}}\n${body}\n` : '');
+const blocks = (list) => list.join('\n\\vspace{3pt}\n\\Needspace{4\\baselineskip}\n\n');
 const lineRow = (left, right) => `\\noindent${left} \\hfill ${right}`;
 const lines2 = (first, second) => join([first, second], '\\\\\n') + '\n';
 

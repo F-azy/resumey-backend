@@ -35,17 +35,43 @@ async function countPages(pdf) {
   }
 }
 
-// A resume is one page by default (two if the user chose so). If it runs over, the layout is tightened
-// step by step; if it still does not fit, the PDF is returned with fits = false so the user can be told.
+// Page modes (data.pageMode):
+//   auto (default): one page if it fits, otherwise a normal-size two-page resume
+//   one: always try to fit one page, tightening the layout if needed
+//   two: up to two pages
+// The result says how many pages the PDF has and whether it respects the chosen limit.
 // watermark: true for resumes that have not been unlocked
 export async function compileResume(data, templateConfig, { watermark = false } = {}) {
-  const limit = data.pages === 2 ? 2 : 1;
-  let result;
-  for (let level = 0; level <= MAX_FIT_LEVEL; level += 1) {
-    const pdf = await attempt(data, templateConfig, watermark, level);
-    const pages = await countPages(pdf);
-    result = { pdf, pages, fits: pages == null || pages <= limit, level };
-    if (result.fits) break;
+  const mode = data.pageMode || 'auto';
+  const tries = {};
+  const run = async (level) => {
+    if (!tries[level]) {
+      const pdf = await attempt(data, templateConfig, watermark, level);
+      tries[level] = { pdf, pages: await countPages(pdf), level };
+    }
+    return tries[level];
+  };
+  const within = (r, limit) => r.pages == null || r.pages <= limit;
+  const ok = (r) => ({ ...r, fits: true });
+
+  const normal = await run(0);
+  if (within(normal, 1) || (mode === 'two' && within(normal, 2))) return ok(normal);
+
+  // Try to squeeze onto one page (auto only tightens one step, so the text stays readable)
+  if (mode !== 'two') {
+    for (let level = 1; level <= (mode === 'one' ? MAX_FIT_LEVEL : 1); level += 1) {
+      const r = await run(level);
+      if (within(r, 1)) return ok(r);
+    }
+    if (mode === 'one') return { ...normal, fits: false }; // cannot fit: show it readable, and say so
+    if (within(normal, 2)) return ok(normal); // auto: long content becomes a normal-size two-page resume
   }
-  return result;
+
+  // Up to two pages: tighten only if the normal layout runs past page two
+  let last = normal;
+  for (let level = 1; level <= MAX_FIT_LEVEL; level += 1) {
+    last = await run(level);
+    if (within(last, 2)) return ok(last);
+  }
+  return { ...last, fits: false };
 }

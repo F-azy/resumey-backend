@@ -47,6 +47,7 @@ export function normalizeResume(raw) {
     achievements: arr(r.achievements).map(entry),
     customSections: arr(r.customSections).map((c) => ({ title: str(o(c).title), entries: arr(o(c).entries).map(entry) })),
     additional: { languages: joined(a.languages), hobbies: joined(a.hobbies) },
-    pages: r.pages === 2 ? 2 : 1, // 1 by default; 2 lets the resume run to a second page
+    // auto: one page if it fits, otherwise two. one: always try to fit one page. two: up to two pages.
+    pageMode: ['auto', 'one', 'two'].includes(r.pageMode) ? r.pageMode : r.pages === 2 ? 'two' : 'auto',
   };
 }

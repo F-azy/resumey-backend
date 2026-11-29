@@ -1,4 +1,10 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+// Always read backend/.env, whichever folder the command is run from (scripts, nodemon, npm...).
+// On Render there is no .env file; the values come from the service's environment instead.
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.env') });
 
 export const env = {
   port: process.env.PORT || 3001,
