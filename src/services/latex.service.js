@@ -57,15 +57,15 @@ export async function compileResume(data, templateConfig, { watermark = false } 
   const normal = await run(0);
   if (within(normal, 1) || (mode === 'two' && within(normal, 2))) return ok(normal);
 
-  // Try to squeeze onto one page (auto only tightens one step, so the text stays readable)
-  if (mode !== 'two') {
-    for (let level = 1; level <= (mode === 'one' ? MAX_FIT_LEVEL : 1); level += 1) {
+    // Only mode "one" squeezes onto one page. Auto keeps the normal layout, so the PDF matches the editor.
+  if (mode === 'one') {
+    for (let level = 1; level <= MAX_FIT_LEVEL; level += 1) {
       const r = await run(level);
       if (within(r, 1)) return ok(r);
     }
-    if (mode === 'one') return { ...normal, fits: false }; // cannot fit: show it readable, and say so
-    if (within(normal, 2)) return ok(normal); // auto: long content becomes a normal-size two-page resume
+    return { ...normal, fits: false }; // cannot fit: show it readable, and say so
   }
+  if (mode === 'auto' && within(normal, 2)) return ok(normal); // long content becomes a normal-size two-page resume
 
   // Up to two pages: tighten only if the normal layout runs past page two
   let last = normal;

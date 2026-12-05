@@ -4,6 +4,8 @@ import resumeRoutes from './resume.routes.js';
 import templateRoutes from './template.routes.js';
 import uploadRoutes from './upload.routes.js';
 import billingRoutes from './billing.routes.js';
+import waitlistRoutes from './waitlist.routes.js';
+
 
 const router = Router();
 
@@ -13,5 +15,6 @@ router.use('/resume', resumeRoutes);
 router.use('/templates', templateRoutes);
 router.use('/upload', uploadRoutes);
 router.use('/billing', billingRoutes);
+router.use('/waitlist', waitlistRoutes);
 
 export default router;
