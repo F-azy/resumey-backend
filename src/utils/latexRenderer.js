@@ -34,7 +34,7 @@ const WATERMARK = String.raw`\usepackage{eso-pic}
   \begin{tikzpicture}[remember picture, overlay]
     \foreach \y in {-12,-8,...,12} {%
       \node[rotate=32, text=black, text opacity=0.14, font=\fontsize{30}{32}\selectfont\bfseries]
-        at ([yshift=\y cm]current page.center) {PREVIEW - RESUMEY - PREVIEW};
+        at ([yshift=\y cm]current page.center) {PREVIEW - EASE RESUME - PREVIEW};
     }
   \end{tikzpicture}%
 }
