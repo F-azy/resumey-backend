@@ -17,6 +17,7 @@ export const templateSeeds = [
     previewImageUrl: MEN[0],
     sortOrder: 1,
     config: {
+      field: 'engineering',
       sections: ['education', 'skills', 'projects', 'experience', 'leadership', 'achievements', 'additional'],
       titles: { skills: 'Technical Skills', experience: 'Internship & Courses' },
       hints: { headline: 'Full Stack Developer | Mobile App Developer', skillGroup: 'Languages', skillItems: 'Python, JavaScript, Java', techLabel: 'Technologies' },
@@ -30,6 +31,7 @@ export const templateSeeds = [
     previewImageUrl: WOMEN[0],
     sortOrder: 2,
     config: {
+      field: 'management',
       sections: ['summary', 'education', 'skills', 'experience', 'projects', 'certifications', 'leadership', 'achievements', 'additional'],
       titles: { summary: 'Career Objective', skills: 'Core Skills', experience: 'Internships & Training', projects: 'Academic Projects', leadership: 'Extracurricular Activities' },
       hints: { headline: 'B.Com Graduate | Accounting and Finance', skillGroup: 'Accounting', skillItems: 'Tally Prime, GST, MS Excel', techLabel: 'Tools used' },
@@ -43,6 +45,7 @@ export const templateSeeds = [
     previewImageUrl: MEN[1],
     sortOrder: 3,
     config: {
+      field: 'hospitality-tourism',
       sections: ['summary', 'education', 'skills', 'experience', 'certifications', 'projects', 'leadership', 'achievements', 'additional'],
       titles: { summary: 'Career Objective', skills: 'Aviation & Core Skills', experience: 'Training & Internships', certifications: 'Licenses & Certifications', projects: 'Academic Projects', leadership: 'Extracurricular Activities' },
       hints: { headline: 'Aviation Student | Ground Operations', skillGroup: 'Operations', skillItems: 'Passenger handling, Ticketing, Safety procedures', techLabel: 'Focus area' },
@@ -56,6 +59,7 @@ export const templateSeeds = [
     previewImageUrl: WOMEN[1],
     sortOrder: 4,
     config: {
+      field: 'science',
       sections: ['summary', 'education', 'skills', 'projects', 'experience', 'certifications', 'leadership', 'achievements', 'additional'],
       titles: { summary: 'Career Objective', skills: 'Field & Laboratory Skills', projects: 'Research & Field Projects', experience: 'Internships & Farm Training', leadership: 'Extracurricular Activities' },
       hints: { headline: 'B.Sc Agriculture Student | Crop Science', skillGroup: 'Laboratory', skillItems: 'Soil testing, Plant pathology, GIS basics', techLabel: 'Crop or method' },
@@ -69,6 +73,7 @@ export const templateSeeds = [
     previewImageUrl: WOMEN[0],
     sortOrder: 5,
     config: {
+      field: 'general',
       sections: ['summary', 'education', 'experience', 'skills', 'projects', 'certifications', 'leadership', 'achievements', 'additional'],
       titles: { summary: 'Profile', experience: 'Internships & Experience', skills: 'Key Skills', projects: 'Academic Projects', leadership: 'Volunteering & Activities' },
       hints: { headline: 'BA English Graduate | Content Writing', skillGroup: 'Communication', skillItems: 'Public speaking, Content writing, MS Office', techLabel: 'Tools used' },
@@ -82,6 +87,7 @@ export const templateSeeds = [
     previewImageUrl: MEN[1],
     sortOrder: 6,
     config: {
+      field: 'general',
       sections: ['summary', 'experience', 'skills', 'projects', 'education', 'certifications', 'achievements', 'additional'],
       titles: { summary: 'Professional Summary', experience: 'Work Experience', skills: 'Key Skills', projects: 'Key Projects' },
       hints: { headline: 'Operations Manager', skillGroup: 'Management', skillItems: 'Team leadership, Budgeting, Reporting', techLabel: 'Tools used' },
@@ -95,9 +101,95 @@ export const templateSeeds = [
     previewImageUrl: MEN[0],
     sortOrder: 7,
     config: {
+      field: 'engineering',
       sections: ['summary', 'skills', 'experience', 'projects', 'education', 'certifications', 'achievements', 'additional'],
       titles: { summary: 'Professional Summary', skills: 'Technical Skills', experience: 'Work Experience', projects: 'Key Projects' },
       hints: { headline: 'Senior Software Engineer', skillGroup: 'Backend', skillItems: 'Node.js, PostgreSQL, AWS', techLabel: 'Technologies' },
+    },
+  },
+  // ---- Batch 1 ----
+  {
+    slug: 'general',
+    name: 'General Resume',
+    description: 'A clean all-purpose resume that works for any course or job. A good place to start.',
+    category: 'student',
+    previewImageUrl: WOMEN[1],
+    sortOrder: 0,
+    config: {
+      field: 'general',
+      sections: ['summary', 'education', 'experience', 'projects', 'skills', 'certifications', 'achievements', 'additional'],
+      titles: { summary: 'Profile', experience: 'Experience & Internships', skills: 'Key Skills', certifications: 'Certifications & Courses' },
+      hints: { headline: 'Your course or profession', skillGroup: 'Communication', skillItems: 'Teamwork, Time management, MS Office', techLabel: 'Tools used' },
+    },
+  },
+  {
+    slug: 'medical-healthcare',
+    name: 'Medical and Healthcare',
+    description: 'Registrations and licences up front, then clinical experience. For MBBS, nursing, pharmacy and other healthcare courses.',
+    category: 'student',
+    previewImageUrl: WOMEN[0],
+    sortOrder: 8,
+    config: {
+      field: 'medical',
+      sections: ['summary', 'education', 'certifications', 'experience', 'skills', 'projects', 'leadership', 'achievements', 'additional'],
+      titles: { summary: 'Career Objective', certifications: 'Registrations, Licences & Certifications', experience: 'Clinical Experience & Internship', skills: 'Clinical & Technical Skills', projects: 'Research & Projects', leadership: 'Community Health & Volunteering', achievements: 'Awards & Recognitions' },
+      hints: { headline: 'Staff Nurse | B.Sc Nursing Graduate', skillGroup: 'Clinical Skills', skillItems: 'Patient care, IV cannulation, BLS', techLabel: 'Department or setting' },
+    },
+  },
+  {
+    slug: 'computer-applications',
+    name: 'Computer Applications',
+    description: 'Technical skills and projects up front. For BCA, MCA and other computer application graduates.',
+    category: 'student',
+    previewImageUrl: MEN[0],
+    sortOrder: 9,
+    config: {
+      field: 'computer-applications',
+      sections: ['summary', 'education', 'skills', 'projects', 'experience', 'certifications', 'achievements', 'additional'],
+      titles: { summary: 'Career Objective', skills: 'Technical Skills', projects: 'Academic & Personal Projects', experience: 'Internships & Training', certifications: 'Certifications & Courses', achievements: 'Achievements' },
+      hints: { headline: 'BCA Graduate | Web Developer', skillGroup: 'Programming Languages', skillItems: 'Java, Python, SQL', techLabel: 'Tech stack' },
+    },
+  },
+  {
+    slug: 'management',
+    name: 'Management',
+    description: 'Profile, education and results-focused experience. For BBA, MBA and management professionals.',
+    category: 'professional',
+    previewImageUrl: MEN[1],
+    sortOrder: 10,
+    config: {
+      field: 'management',
+      sections: ['summary', 'education', 'experience', 'projects', 'skills', 'leadership', 'achievements', 'certifications', 'additional'],
+      titles: { summary: 'Professional Summary', experience: 'Work Experience & Internships', projects: 'Live Projects', skills: 'Core Competencies', leadership: 'Leadership & Extracurriculars' },
+      hints: { headline: 'MBA (Marketing) | Business Development', skillGroup: 'Management', skillItems: 'Team leadership, Market research, Budgeting', techLabel: 'Tools used' },
+    },
+  },
+  {
+    slug: 'science',
+    name: 'Science',
+    description: 'Research projects, lab skills and publications. For B.Sc and M.Sc in physics, chemistry, mathematics, biology and more.',
+    category: 'student',
+    previewImageUrl: WOMEN[1],
+    sortOrder: 11,
+    config: {
+      field: 'science',
+      sections: ['summary', 'education', 'projects', 'skills', 'experience', 'certifications', 'achievements', 'leadership', 'additional'],
+      titles: { summary: 'Career Objective', projects: 'Research & Lab Projects', skills: 'Laboratory & Technical Skills', experience: 'Internships & Training', certifications: 'Workshops & Certifications', achievements: 'Publications, Awards & Recognitions', leadership: 'Seminars & Activities' },
+      hints: { headline: 'B.Sc Chemistry Graduate | Laboratory Analysis', skillGroup: 'Laboratory', skillItems: 'Titration, Spectroscopy, Data analysis', techLabel: 'Method or instrument' },
+    },
+  },
+  {
+    slug: 'law',
+    name: 'Law',
+    description: 'Internships, moot courts and bar registration. For LLB, LLM and legal professionals.',
+    category: 'student',
+    previewImageUrl: MEN[0],
+    sortOrder: 12,
+    config: {
+      field: 'law',
+      sections: ['summary', 'education', 'experience', 'projects', 'skills', 'certifications', 'leadership', 'achievements', 'additional'],
+      titles: { summary: 'Profile', experience: 'Internships & Legal Experience', projects: 'Moot Courts & Research', skills: 'Legal Skills', certifications: 'Bar Registration & Certifications', leadership: 'Positions of Responsibility', achievements: 'Publications & Awards' },
+      hints: { headline: 'LLB Graduate | Corporate and Civil Law', skillGroup: 'Legal skills', skillItems: 'Legal drafting, Research, Case analysis', techLabel: 'Court or forum' },
     },
   },
 ];

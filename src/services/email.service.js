@@ -45,3 +45,15 @@ export function serviceBackEmail() {
 </div>`,
   };
 }
+
+export function verificationEmail(code, minutes = 10) {
+  return {
+    subject: 'Your Ease Resume verification code',
+    html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;color:#111">
+  <h2 style="margin:0 0 12px">Confirm your new email</h2>
+  <p>Enter this code in Ease Resume to confirm this address:</p>
+  <p style="font-size:32px;font-weight:700;letter-spacing:8px;margin:16px 0">${code}</p>
+  <p style="color:#666;font-size:13px">The code expires in ${minutes} minutes. If you did not ask for this, you can ignore this email.</p>
+</div>`,
+  };
+}

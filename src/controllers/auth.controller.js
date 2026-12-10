@@ -35,7 +35,8 @@ export async function login(req, res, next) {
     if (!found || !(await bcrypt.compare(password, found.password_hash))) {
       throw httpError(401, 'Invalid email or password');
     }
-    const { password_hash, ...user } = found;
+    // Only what the app needs: the users row now also holds the Cloudinary picture id
+    const user = { id: found.id, name: found.name, email: found.email, avatarUrl: found.avatar_url || null, created_at: found.created_at };
     res.json({ token: signToken(user), user });
   } catch (err) {
     next(err);
